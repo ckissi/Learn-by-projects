@@ -189,7 +189,7 @@ A list of programming tutorials in which aspiring software developers learn how 
 ## HTML/CSS:
 
 - [14 Stunning HTML Websites [+ How They Work] – HubSpot](https://blog.hubspot.com/website/html-websites)
-- [25+ HTML Projects for Beginners with Source Code – Djamware](https://www.djamware.com/post/6833060549c01e5001aa86ae/25-html-projects-for-beginners-with-source-code)
+- [25+ HTML Projects for Beginners with Source Code – Djamware](https://www.djamware.com/post/25-html-projects-for-beginners-with-source-code)
 - [32 HTML And CSS Projects For Beginners (With Source Code)](https://mikkegoes.com/html-and-css-projects/)
 - [Best HTML + CSS Courses & Tutorials – Codecademy](https://www.codecademy.com/catalog/language/html-css)
 - [Collection of 100 HTML and CSS Mini Projects for Beginners with Source Code](https://www.codewithfaraz.com/article/128/collection-of-100-html-and-css-mini-projects-for-beginners-with-source-code)
@@ -206,7 +206,6 @@ A list of programming tutorials in which aspiring software developers learn how 
 - [Introduction to web: HTML, CSS, and animations – Raspberry Pi](https://projects.raspberrypi.org/en/pathways/web-intro)
 - [Professional Website From Scratch | HTML & CSS For Beginners](https://www.youtube.com/watch?v=HXYZxVbWkjc)
 - [Projects in HTML & CSS – Codecademy](https://www.codecademy.com/projects/language/html-css)
-- [Top 10 HTML Projects for Beginners (with Code)](https://codedamn.com/news/frontend/top-10-html-projects-for-beginners-with-code)
 - [Top 10 Projects For Beginners To Practice HTML and CSS Skills](https://www.geeksforgeeks.org/top-10-projects-for-beginners-to-practice-html-and-css-skills/)
 - [Top 10 Projects For Beginners To Practice HTML and CSS Skills](https://www.geeksforgeeks.org/css/top-10-projects-for-beginners-to-practice-html-and-css-skills/)
 
@@ -227,7 +226,7 @@ A list of programming tutorials in which aspiring software developers learn how 
 
 ## JavaScript:
 
-- [19 Simple JavaScript Projects for Beginners](https://blog.boot.dev/javascript/javascript-projects-for-beginners/)
+- [19 Simple JavaScript Projects for Beginners](https://www.boot.dev/blog/javascript/javascript-projects-for-beginners)
 - [40 JavaScript Projects for Beginners — freeCodeCamp](https://www.freecodecamp.org/news/javascript-projects-for-beginners/)
 - [5 Mini JavaScript Projects – For Beginners (YouTube)](https://www.youtube.com/watch?v=2ml4x0rO1PQ)
 - [Beginner Vanilla JavaScript — To Do Application (YouTube)](https://www.youtube.com/watch?v=7TbpDRSWvuM)
