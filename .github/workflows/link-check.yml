@@ -16,6 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run lychee link checker
+        id: lychee
         uses: lycheeverse/lychee-action@v2
         with:
           # Check only the public README to avoid private build inputs
@@ -30,15 +31,58 @@ jobs:
             --exclude ^https://www\.apptha\.com/blog/steps-to-build-a-private-one-to-one-chat-app/?$
             --exclude ^https://www\.reddit\.com/r/gamedev/comments/67frk2/tutorial_on_making_a_complete_game_with_lua_and/?$
             README.md
-          format: markdown
-          output: lychee/out.md
-          fail: true
+          lycheeVersion: v0.24.2
+          format: json
+          output: lychee/out.json
+          fail: false # The next step decides which link failures block CI.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Report Medium 403s and fail on other errors
+        env:
+          LYCHEE_EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          exit_code = os.environ["LYCHEE_EXIT_CODE"]
+          if exit_code not in {"0", "2"}:
+              raise SystemExit(f"Lychee did not complete (exit code: {exit_code!r}).")
+
+          report = json.loads(Path("lychee/out.json").read_text())
+          if report["total"] == 0:
+              raise SystemExit("Lychee found no links.")
+
+          errors = [item for items in report["error_map"].values() for item in items]
+          unverified = []
+          blocking = []
+          for item in errors:
+              url = urlsplit(item["url"])
+              host = url.hostname or ""
+              medium = host == "medium.com" or host.endswith(".medium.com")
+              if medium and url.scheme in {"http", "https"} and item["status"].get("code") == 403:
+                  unverified.append(item)
+              else:
+                  blocking.append(item)
+
+          if unverified:
+              print(f"Could not verify {len(unverified)} Medium link result(s): HTTP 403.")
+              for item in unverified:
+                  print(f"Could not verify: {item['url']}")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  summary.write(f"Medium links could not be verified (HTTP 403): {len(unverified)}. "
+                                "See the lychee-report artifact for URLs.\n")
+
+          if blocking or report["timeouts"] or (exit_code == "2" and not unverified):
+              raise SystemExit("Blocking link check errors; see the lychee-report artifact.")
+          PY
 
       - name: Upload lychee report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lychee-report
-          path: lychee/out.md
+          path: lychee/out.json
